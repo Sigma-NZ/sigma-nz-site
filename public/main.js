@@ -170,6 +170,30 @@
     layout();
   }
 
+  // ---- Page colour: dark opening, light middle ("What we look at" and "How it works"), dark ending. CSS does the fade.
+  function initTheme() {
+    var from = document.getElementById('what');
+    var to = document.querySelector('section[aria-labelledby="trust-title"]');
+    if (!from || !to) return;
+    var queued = false;
+    function update() {
+      queued = false;
+      var line = window.innerHeight * 0.6;
+      var y = window.pageYOffset;
+      var atTop = y < 40;
+      var atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      var light = !atTop && !atEnd && from.getBoundingClientRect().top < line && to.getBoundingClientRect().top > line;
+      document.body.classList.toggle('is-light', light);
+    }
+    function queue() {
+      if (!queued) { queued = true; window.requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    update();
+  }
+
   function init() {
     document.querySelectorAll('[data-year]').forEach(function (el) {
       el.textContent = String(new Date().getFullYear());
@@ -177,6 +201,7 @@
 
     initDialog();
     initReveal();
+    initTheme();
 
     var form = document.getElementById('invite-form');
     if (!form) return;
