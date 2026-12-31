@@ -149,6 +149,7 @@ h1{font-size:clamp(40px,4.8vw,64px);line-height:1.06;font-weight:600;letter-spac
 .step-num{font-size:14px;font-weight:700;color:var(--accent)}
 .step h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .step p{font-size:16px}
+.step strong{font-weight:600;color:var(--heading)}
 
 /* Trust */
 .trust{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:flex-start}
